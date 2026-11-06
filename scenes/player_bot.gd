@@ -1,17 +1,27 @@
 extends Node2D
 
 @onready var bot_texture = $PlayerBotTexture
-@onready var health_label = $HealthNumberLabel
+@onready var health_label = $HealthBackgroundTexture/HealthNumberLabel
+@onready var health_rect = $HealthBackgroundTexture/HealthRect
+@onready var bot_explosion_sprite = $BotExplosionSprite
+
+signal game_over(result_message: String, result_color: Color)
 
 var bot_name : String
-var bot_health : int = 100
+var max_health : int = 100
+var bot_health : int = max_health
 
+# Store initial size of health rect
+var max_rect_width : float = 0.0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	
+	# Set max size to initial health rect size
+	max_rect_width = health_rect.size.x
+	
+	# Display initial health
 	health_label.text = str(bot_health)
-	pass # Replace with function body.
-
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -19,4 +29,31 @@ func _process(delta: float) -> void:
 	
 func take_damage(dmg: int) -> void:
 	bot_health -= dmg
+	
+	if bot_health <= 0:
+		bot_health = 0
+		destroy_player_bot()
+	
 	health_label.text = str(bot_health)
+	
+	update_health_bar()
+	
+func destroy_player_bot() -> void:
+	# Play bot explosion animation and wait until finished
+	bot_explosion_sprite.visible = true
+	bot_explosion_sprite.play()
+	await bot_explosion_sprite.animation_finished
+	
+	# Emit signal that player has lost
+	game_over.emit("You Lost!", Color.RED)
+	
+	
+func update_health_bar() -> void:
+	if not health_rect:
+		return
+		
+	# Calculate current health percentage (e.g., 70 health / 100 max = 0.7)
+	var health_percentage = float(bot_health) / float(max_health)
+	
+	# Scale the width directly based on remaining health
+	health_rect.size.x = max_rect_width * health_percentage

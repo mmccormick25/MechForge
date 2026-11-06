@@ -1,12 +1,14 @@
-[gd_scene load_steps=4 format=3 uid="uid://cac7r6u56xkok"]
+[gd_scene load_steps=5 format=3 uid="uid://cac7r6u56xkok"]
 
 [ext_resource type="Texture2D" uid="uid://djq0hw21ob5lp" path="res://assets/images/card/EnemyCardBackground.png" id="1_38rpk"]
+[ext_resource type="Script" uid="uid://8wl0k6s8udbu" path="res://ui/enemy_card_display/enemy_card_display.gd" id="1_87aua"]
 [ext_resource type="Theme" uid="uid://c55mmq4cbc4gt" path="res://ui/DefaultTheme.tres" id="2_jexw4"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nv4b1"]
 size = Vector2(250, 350)
 
 [node name="EnemyCardDisplay" type="Node2D"]
+script = ExtResource("1_87aua")
 
 [node name="Area2D" type="Area2D" parent="."]
 visible = false

@@ -1,4 +1,4 @@
-# Deck.gd
+# enemy_deck.gd
 extends RefCounted
 class_name EnemyDeck
 
@@ -13,6 +13,7 @@ func _init():
 	for i in range(10):
 		#deck_cards.append(Card.new("TestCard", "DA RULES", 1))
 		deck_cards.append(EnemyStrikeCard.new())
+		deck_cards.append(EnemyHeavyStrikeCard.new())
 		
 	
 

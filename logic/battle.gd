@@ -7,12 +7,16 @@ class_name Battle
 @onready var player_bot = $HUD/FightDisplay/PlayerBot
 @onready var heat_gague = $HUD/BottomBar/HeatGague
 
+@onready var end_screen = $EndScreen
+
 signal card_played(card : Card, slot : int)
 
-# --- References to your game systems ---
+# --- References to game systems ---
 var conveyor: Conveyor
 var scrap_pile: ScrapPile
 var deck: Deck
+# Controls whether to block player inputs or not
+var is_game_over: bool = false
 
 # This runs before _ready of child nodes
 func _enter_tree() -> void:
@@ -22,15 +26,24 @@ func _enter_tree() -> void:
 
 # This runs after _ready of child nodes
 func _ready() -> void:
+	
+	player_bot.game_over.connect(_on_game_over)
+	enemy_bot.game_over.connect(_on_game_over)
+	
 	conveyor.add_test_cards()
 
 # ---------------------------------------------------------
 # Take player turn
 # ---------------------------------------------------------
 func play_card(selection: int) -> void:
-	print("")
-	conveyor.print_hand()
-	print("SELECTED: " + str(selection))
+	#Old code to print hand in console
+	#print("")
+	#conveyor.print_hand()
+	#print("SELECTED: " + str(selection))
+	
+	# Ignore player input if game is over
+	if is_game_over:
+		return
 
 	# If selection < 0 → player ended turn
 	if selection < 0:
@@ -91,15 +104,27 @@ func shift_conveyor(steps: int):
 # End turn logic
 # ---------------------------------------------------------
 func end_turn():
-	print("\n-- END TURN --")
+	#print("\n-- END TURN --")
+	
+	# Ignore player input if game is over
+	if is_game_over:
+		return
 
 	# Reset heat to 0
 	heat_gague.reset_heat()
 
+	# Scrap rightmost card
 	scrap_next_card()
+	# Move cards to end of conveyor
 	conveyor.smush_cards_to_right()
+	# Refill conveyor from deck
 	conveyor.draw_to_full(deck)
 	
 	# Enemy bot's turn
 	enemy_bot.take_turn(self)
 	
+
+# Display end screen when player or enemy dies
+func _on_game_over(result_message: String, result_color: Color) -> void:
+	is_game_over = true
+	end_screen.show_end_screen(result_message, result_color)
