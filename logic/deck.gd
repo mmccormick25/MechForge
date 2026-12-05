@@ -23,7 +23,8 @@ func add_initial_cards(mech_type: int) -> void:
 	match mech_type:
 		# Junkr starter deck
 		1:
-			for i in range(10):
+			for i in range(5):
+				deck_cards.append(SlagShotCard.new())
 				deck_cards.append(JunkCard.new())
 		# Z3N starter deck
 		2:
@@ -32,3 +33,6 @@ func add_initial_cards(mech_type: int) -> void:
 		_:
 			for i in range(10):
 				deck_cards.append(StrikeCard.new())
+				
+func shuffle() -> void:
+	deck_cards.shuffle()

@@ -6,6 +6,7 @@ class_name Battle
 @onready var enemy_bot = $HUD/FightDisplay/EnemyBot
 @onready var player_bot = $HUD/FightDisplay/PlayerBot
 @onready var heat_gague = $HUD/BottomBar/HeatGague
+@onready var scrap_button = $HUD/BottomBar/ScrapButton
 
 @onready var end_screen = $EndScreen
 
@@ -29,7 +30,10 @@ func _enter_tree() -> void:
 	# Assign mech type based on selection index from selection scene
 	mech_type = mech_manager.getMechType(SceneSwitcher.selection_index)
 	
+	# Create and shuffle deck
 	deck = Deck.new(mech_type)
+	deck.shuffle()
+	
 	scrap_pile = ScrapPile.new()
 	conveyor = Conveyor.new(4)
 
@@ -38,6 +42,7 @@ func _ready() -> void:
 	
 	player_bot.game_over.connect(_on_game_over)
 	enemy_bot.game_over.connect(_on_game_over)
+	scrap_pile.update_scrap_count.connect(_on_update_scrap_count)
 	
 	conveyor.add_test_cards()
 
@@ -139,3 +144,6 @@ func end_turn():
 func _on_game_over(result_message: String, result_color: Color) -> void:
 	is_game_over = true
 	end_screen.show_end_screen(result_message, result_color)
+	
+func _on_update_scrap_count(scrap_count: int) -> void:
+	scrap_button.text = "Scrap\n" + "(" + str(scrap_count) + ")"
