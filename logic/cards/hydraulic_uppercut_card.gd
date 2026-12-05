@@ -7,7 +7,7 @@ func _init():
 	cost = 1
 	
 func play(battle: Battle, slot_index: int) -> void:
-	var dmg
+	var dmg = null
 	if slot_index == 0:
 		battle.output_label.text = "Dealt 20 damage."
 		dmg = 20

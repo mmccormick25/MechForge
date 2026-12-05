@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://yv0ikp0jvpd4"
-path="res://.godot/imported/RedPlayerBot.png-fbda0979c2abe677a9619c40e922fdd0.ctex"
+uid="uid://b3k865irqwe77"
+path="res://.godot/imported/EnergyShieldArt.png-fccffdca6bd9263b29190feb1454f994.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/bots/RedPlayerBot.png"
-dest_files=["res://.godot/imported/RedPlayerBot.png-fbda0979c2abe677a9619c40e922fdd0.ctex"]
+source_file="res://assets/images/card/EnergyShieldArt.png"
+dest_files=["res://.godot/imported/EnergyShieldArt.png-fccffdca6bd9263b29190feb1454f994.ctex"]
 
 [params]
 

@@ -1,5 +1,6 @@
 extends Node2D
 
+@onready var battle: Battle = get_parent().get_parent().get_parent()
 @onready var bot_texture = $PlayerBotTexture
 @onready var health_label = $HealthBackgroundTexture/HealthNumberLabel
 @onready var health_rect = $HealthBackgroundTexture/HealthRect
@@ -19,6 +20,19 @@ func _ready() -> void:
 	
 	# Set max size to initial health rect size
 	max_rect_width = health_rect.size.x
+	
+	# Set health and texture based on selected mech
+	if battle.mech_type == 1:
+		bot_health = 100
+		bot_texture.texture = load("res://assets/images/mechs/JUNKRArt.png")
+		bot_texture.scale = Vector2(0.9, 0.9)
+	if battle.mech_type == 2:
+		bot_health = 90
+		bot_texture.texture = load("res://assets/images/mechs/Z3NArt.png")
+		bot_texture.scale = Vector2(0.9, 0.9)
+	
+	
+
 	
 	# Display initial health
 	health_label.text = str(bot_health)

@@ -1,6 +1,6 @@
 [gd_resource type="SpriteFrames" load_steps=14 format=3 uid="uid://cv2tic0wuj82m"]
 
-[ext_resource type="Texture2D" uid="uid://5aejuxe6fu17" path="res://assets/images/bots/BotExplostionOne/explosion-fire-64-a.png" id="1_sheet"]
+[ext_resource type="Texture2D" uid="uid://5aejuxe6fu17" path="res://assets/images/mechs/bot_explosion_one/explosion-fire-64-a.png" id="1_sheet"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_00"]
 atlas = ExtResource("1_sheet")

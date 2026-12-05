@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://5aejuxe6fu17"
-path="res://.godot/imported/explosion-fire-64-a.png-43dbb6747bafddd45ca002163fdb12da.ctex"
+uid="uid://cckhkxteym1wx"
+path="res://.godot/imported/SelectButtonPressed.png-be45eaf4c8e77a167a1d887e3cc26393.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/bots/BotExplostionOne/explosion-fire-64-a.png"
-dest_files=["res://.godot/imported/explosion-fire-64-a.png-43dbb6747bafddd45ca002163fdb12da.ctex"]
+source_file="res://assets/images/character_select/SelectButtonPressed.png"
+dest_files=["res://.godot/imported/SelectButtonPressed.png-be45eaf4c8e77a167a1d887e3cc26393.ctex"]
 
 [params]
 

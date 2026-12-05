@@ -18,8 +18,8 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	pass
 	
-func increase_heat() -> void:
-	heat_level += 1
+func increase_heat(heat_increase : int) -> void:
+	heat_level += heat_increase
 	
 	if (heat_level == 1):
 		heat_bar_1.texture = filled_texture

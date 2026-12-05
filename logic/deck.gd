@@ -4,13 +4,8 @@ class_name Deck
 
 var deck_cards: Array = []
 
-func _init():
-	deck_cards = []
-
-	# Add dummy cards like in Java constructor
-	for i in range(10):
-		#deck_cards.append(Card.new("TestCard", "DA RULES", 1))
-		deck_cards.append(StrikeCard.new())
+func _init(_mech_type : int):
+	add_initial_cards(_mech_type)
 
 func remove_top_card() -> Card:
 	if deck_cards.is_empty():
@@ -21,3 +16,19 @@ func remove_top_card() -> Card:
 func add_top_card(card: Card) -> void:
 	if card != null:
 		deck_cards.append(card)
+		
+func add_initial_cards(mech_type: int) -> void:
+	deck_cards = []
+	
+	match mech_type:
+		# Junkr starter deck
+		1:
+			for i in range(10):
+				deck_cards.append(JunkCard.new())
+		# Z3N starter deck
+		2:
+			for i in range(10):
+				deck_cards.append(HydraulicUppercutCard.new())
+		_:
+			for i in range(10):
+				deck_cards.append(StrikeCard.new())

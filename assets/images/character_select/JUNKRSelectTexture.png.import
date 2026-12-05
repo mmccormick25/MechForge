@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dtfccmdk6f7b5"
-path="res://.godot/imported/BlueEnemyBot.png-02f0c1e78e6dca755be7e0aa31e97eec.ctex"
+uid="uid://dg1t5y4516plx"
+path="res://.godot/imported/JUNKRSelectTexture.png-3e9fc470458d826670129f819bdb09a2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/bots/BlueEnemyBot.png"
-dest_files=["res://.godot/imported/BlueEnemyBot.png-02f0c1e78e6dca755be7e0aa31e97eec.ctex"]
+source_file="res://assets/images/character_select/JUNKRSelectTexture.png"
+dest_files=["res://.godot/imported/JUNKRSelectTexture.png-3e9fc470458d826670129f819bdb09a2.ctex"]
 
 [params]
 

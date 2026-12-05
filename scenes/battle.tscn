@@ -1,19 +1,19 @@
 [gd_scene load_steps=18 format=3 uid="uid://bub5hnts4w3o"]
 
 [ext_resource type="Script" uid="uid://coddphvr4q3py" path="res://logic/battle.gd" id="1_6vh42"]
-[ext_resource type="Texture2D" uid="uid://dtfccmdk6f7b5" path="res://assets/images/bots/BlueEnemyBot.png" id="2_4k1nj"]
-[ext_resource type="Script" uid="uid://c7nllr30lh44b" path="res://scenes/enemy_bot.gd" id="2_66ngm"]
-[ext_resource type="Script" uid="uid://cuda3eqj4xqtt" path="res://scenes/conveyor_display.gd" id="2_f4pi3"]
+[ext_resource type="Texture2D" uid="uid://dtfccmdk6f7b5" path="res://assets/images/mechs/BlueEnemyBot.png" id="2_4k1nj"]
+[ext_resource type="Script" uid="uid://c7nllr30lh44b" path="res://logic/enemy_bot.gd" id="2_66ngm"]
+[ext_resource type="Script" uid="uid://cuda3eqj4xqtt" path="res://ui/hud_display/conveyor_display.gd" id="2_f4pi3"]
 [ext_resource type="Texture2D" uid="uid://d0vtbpjyqgtqo" path="res://assets/images/HUD/BottomBarBackground.png" id="3_f4pi3"]
-[ext_resource type="Texture2D" uid="uid://yv0ikp0jvpd4" path="res://assets/images/bots/RedPlayerBot.png" id="4_v7i3o"]
+[ext_resource type="Texture2D" uid="uid://yv0ikp0jvpd4" path="res://assets/images/mechs/RedPlayerBot.png" id="4_v7i3o"]
 [ext_resource type="Theme" uid="uid://c55mmq4cbc4gt" path="res://ui/DefaultTheme.tres" id="4_yahae"]
-[ext_resource type="Script" uid="uid://cgrhvmyjl2hcs" path="res://scenes/player_bot.gd" id="6_22uqi"]
+[ext_resource type="Script" uid="uid://cgrhvmyjl2hcs" path="res://logic/player_bot.gd" id="6_22uqi"]
 [ext_resource type="Texture2D" uid="uid://dlhrrbd3jpgyw" path="res://assets/images/HUD/HeatGagueEmpty1.png" id="6_66ngm"]
-[ext_resource type="SpriteFrames" uid="uid://cv2tic0wuj82m" path="res://assets/images/bots/BotExplostionOne/explosion-fire-64-a.tres" id="7_22uqi"]
-[ext_resource type="Script" uid="uid://wb3qpvxphgwh" path="res://scenes/enemy_deck_display.gd" id="8_6ni85"]
-[ext_resource type="Script" uid="uid://cbtb551sp43i4" path="res://scenes/heat_gague.gd" id="10_03edq"]
-[ext_resource type="Script" uid="uid://byvov78xrft2w" path="res://scenes/conveyor_scroll.gd" id="13_6ni85"]
-[ext_resource type="Script" uid="uid://l6o2me1nux6s" path="res://scenes/end_screen.gd" id="14_vceff"]
+[ext_resource type="SpriteFrames" uid="uid://cv2tic0wuj82m" path="res://assets/images/mechs/bot_explosion_one/explosion-fire-64-a.tres" id="7_22uqi"]
+[ext_resource type="Script" uid="uid://wb3qpvxphgwh" path="res://ui/hud_display/enemy_deck_display.gd" id="8_6ni85"]
+[ext_resource type="Script" uid="uid://cbtb551sp43i4" path="res://ui/hud_display/heat_gague.gd" id="10_03edq"]
+[ext_resource type="Script" uid="uid://byvov78xrft2w" path="res://ui/hud_display/conveyor_scroll.gd" id="13_6ni85"]
+[ext_resource type="Script" uid="uid://l6o2me1nux6s" path="res://ui/hud_display/end_screen.gd" id="14_vceff"]
 [ext_resource type="FontFile" uid="uid://568r7fqxp3ni" path="res://assets/fonts/Born2bSportyFS.otf" id="15_ekamt"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_22uqi"]
@@ -93,10 +93,10 @@ scale = Vector2(1.0000001, 1)
 script = ExtResource("6_22uqi")
 
 [node name="PlayerBotTexture" type="TextureRect" parent="HUD/FightDisplay/PlayerBot"]
-offset_left = -3.318425
-offset_top = -18.623299
-offset_right = 7.914756
-offset_bottom = 27.890392
+offset_left = -3.2772024
+offset_top = -16.696812
+offset_right = 7.9559784
+offset_bottom = 29.81688
 texture = ExtResource("4_v7i3o")
 expand_mode = 1
 

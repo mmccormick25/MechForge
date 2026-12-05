@@ -11,14 +11,19 @@ config_version=5
 [application]
 
 config/name="MechForge"
-run/main_scene="uid://bub5hnts4w3o"
+run/main_scene="uid://dxyix44qcmc4e"
 config/features=PackedStringArray("4.5", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[autoload]
+
+SceneSwitcher="*res://scene_switcher.gd"
+
 [display]
 
-window/size/viewport_width=1920
-window/size/viewport_height=1080
+window/size/viewport_width=1440
+window/size/viewport_height=810
+window/stretch/scale=0.75
 
 [rendering]
 

@@ -30,7 +30,7 @@ func add_test_cards():
 		elif i == 1:
 			add_card(RewindCard.new(), i)
 		elif i == 2:
-			add_card(SalvageBeamCard.new(), i)
+			add_card(RecycleCard.new(), i)
 		else:
 			add_card(MagneticCannonCard.new(), i)
 		

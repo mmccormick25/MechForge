@@ -1,0 +1,90 @@
+[gd_scene load_steps=11 format=3 uid="uid://dxyix44qcmc4e"]
+
+[ext_resource type="Texture2D" uid="uid://bhu5j23vwp7c0" path="res://assets/images/character_select/LeftArrowTexture.png" id="1_bow2h"]
+[ext_resource type="Script" uid="uid://cr5xtox8wgrsw" path="res://character_select/character_select.gd" id="1_w1hxv"]
+[ext_resource type="Texture2D" uid="uid://dccs4kcgml2h3" path="res://assets/images/character_select/LeftArrowClickedTexture.png" id="2_fa52j"]
+[ext_resource type="FontFile" uid="uid://568r7fqxp3ni" path="res://assets/fonts/Born2bSportyFS.otf" id="2_pfxxa"]
+[ext_resource type="Texture2D" uid="uid://7iac2eafac5e" path="res://assets/images/character_select/RightArrowTexture.png" id="2_uxcyu"]
+[ext_resource type="Texture2D" uid="uid://dn513i2rjurw7" path="res://assets/images/character_select/RightArrowClickedTexture.png" id="3_fa52j"]
+[ext_resource type="Texture2D" uid="uid://dg1t5y4516plx" path="res://assets/images/character_select/JUNKRSelectTexture.png" id="5_fa52j"]
+[ext_resource type="Texture2D" uid="uid://d3wsj42otdbmu" path="res://assets/images/character_select/Z3NSelectTexture.png" id="7_bqp8h"]
+[ext_resource type="Texture2D" uid="uid://btwsu1vnatdgf" path="res://assets/images/character_select/SelectButton.png" id="8_bqp8h"]
+[ext_resource type="Texture2D" uid="uid://cckhkxteym1wx" path="res://assets/images/character_select/SelectButtonPressed.png" id="9_5cdo8"]
+
+[node name="CharacterSelect" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_w1hxv")
+
+[node name="BackgroundRect" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+color = Color(0.18717614, 0.18717614, 0.18717614, 1)
+
+[node name="Label" type="Label" parent="BackgroundRect"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -300.0
+offset_top = 18.395
+offset_right = 300.0
+offset_bottom = 126.395004
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("2_pfxxa")
+theme_override_font_sizes/font_size = 96
+text = "Select Your Mech"
+
+[node name="LeftArrowButton" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 238.0
+offset_top = 408.0
+offset_right = 398.0
+offset_bottom = 568.00037
+texture_normal = ExtResource("1_bow2h")
+texture_pressed = ExtResource("2_fa52j")
+
+[node name="RightArrowButton" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 1544.0
+offset_top = 408.0
+offset_right = 1704.0
+offset_bottom = 568.0
+texture_normal = ExtResource("2_uxcyu")
+texture_pressed = ExtResource("3_fa52j")
+
+[node name="ClipContainer" type="Control" parent="."]
+clip_contents = true
+anchors_preset = 0
+offset_left = 420.0
+offset_top = 140.0
+offset_right = 1500.0
+offset_bottom = 860.0
+
+[node name="CharacterHBox" type="HBoxContainer" parent="ClipContainer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Character1" type="TextureRect" parent="ClipContainer/CharacterHBox"]
+layout_mode = 2
+texture = ExtResource("5_fa52j")
+expand_mode = 3
+
+[node name="Character2" type="TextureRect" parent="ClipContainer/CharacterHBox"]
+layout_mode = 2
+texture = ExtResource("7_bqp8h")
+expand_mode = 3
+
+[node name="SelectButton" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 641.0
+offset_top = 893.0
+offset_right = 1281.0
+offset_bottom = 1053.0
+texture_normal = ExtResource("8_bqp8h")
+texture_pressed = ExtResource("9_5cdo8")

@@ -15,12 +15,21 @@ signal card_played(card : Card, slot : int)
 var conveyor: Conveyor
 var scrap_pile: ScrapPile
 var deck: Deck
+
+var mech_manager: MechManager
+var mech_type: MechManager.MechType 
+
 # Controls whether to block player inputs or not
 var is_game_over: bool = false
 
 # This runs before _ready of child nodes
 func _enter_tree() -> void:
-	deck = Deck.new()
+	# Create new mech manager
+	mech_manager = MechManager.new()
+	# Assign mech type based on selection index from selection scene
+	mech_type = mech_manager.getMechType(SceneSwitcher.selection_index)
+	
+	deck = Deck.new(mech_type)
 	scrap_pile = ScrapPile.new()
 	conveyor = Conveyor.new(4)
 
@@ -59,6 +68,9 @@ func play_card(selection: int) -> void:
 			if (heat_gague.heat_level + card_to_play.cost > 3):
 				output_label.text = "Heat too high!"
 				return
+				
+			# Increase heat by cost amount
+			heat_gague.increase_heat(card_to_play.cost)
 			
 			# PLAY CARD
 			# Remove from conveyor
@@ -69,7 +81,6 @@ func play_card(selection: int) -> void:
 			# Add card to scrap
 			scrap_pile.add_to_scrap(card_to_play)
 			
-			heat_gague.increase_heat()
 
 	# Print updated conveyor
 	conveyor.print_hand()

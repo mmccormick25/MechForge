@@ -20,7 +20,16 @@ func remove_top_card() -> Card:
 		return null
 
 	return scrap_cards.pop_back()
+	
+func get_random_card() -> Card:
+	if scrap_cards.is_empty():
+		return null
+		
+	var random_index = randi_range(0, scrap_cards.size() - 1)
+	return scrap_cards[random_index]
 
+func remove_card(card : Card) -> void:
+	scrap_cards.erase(card)
 
 func print_scrap() -> void:
 	print("== SCRAP CARDS ==")
