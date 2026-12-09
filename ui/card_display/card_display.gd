@@ -4,9 +4,10 @@ class_name CardDisplay
 # Card to be displayed
 var card_data : Card
 var slot_num : int
+var battle: Battle
 
-# Great grand parent :(
-@onready var battle: Battle = get_parent().get_parent().get_parent()
+# Great grand parent
+#@onready var battle: Battle = get_parent().get_parent().get_parent()
 # References to child nodes
 @onready var border_sprite = $Border
 @onready var card_art = $CardArt
@@ -43,6 +44,8 @@ func set_card(card):
 		card_art.texture = null
 		return
 		
+	print(card.name)
+	
 	# Otherwise if card provided
 	name_label.text = card.name
 	cost_label.text = str(card.cost)

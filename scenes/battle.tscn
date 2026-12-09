@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3 uid="uid://bub5hnts4w3o"]
+[gd_scene load_steps=22 format=3 uid="uid://bub5hnts4w3o"]
 
 [ext_resource type="Script" uid="uid://coddphvr4q3py" path="res://logic/battle.gd" id="1_6vh42"]
 [ext_resource type="Texture2D" uid="uid://dtfccmdk6f7b5" path="res://assets/images/mechs/BlueEnemyBot.png" id="2_4k1nj"]
@@ -15,6 +15,10 @@
 [ext_resource type="Script" uid="uid://byvov78xrft2w" path="res://ui/hud_display/conveyor_scroll.gd" id="13_6ni85"]
 [ext_resource type="Script" uid="uid://l6o2me1nux6s" path="res://ui/hud_display/end_screen.gd" id="14_vceff"]
 [ext_resource type="FontFile" uid="uid://568r7fqxp3ni" path="res://assets/fonts/Born2bSportyFS.otf" id="15_ekamt"]
+[ext_resource type="Script" uid="uid://ggdofnbisiqn" path="res://scenes/scrap_screen.gd" id="16_djc8l"]
+[ext_resource type="Texture2D" uid="uid://dogjp34f3win8" path="res://assets/images/scrap_display/LineSegment.png" id="17_h4dll"]
+[ext_resource type="Texture2D" uid="uid://fcbqm0xt0f4x" path="res://assets/images/scrap_display/BackButton.png" id="18_p0caf"]
+[ext_resource type="Texture2D" uid="uid://47mr0ncuugrh" path="res://assets/images/scrap_display/BlankButtonSelected.png" id="19_61i1y"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_22uqi"]
 load_path = "res://.godot/imported/HealthBackground.png-6c0d5849147bc9709aa4266ae40cd3eb.ctex"
@@ -400,5 +404,71 @@ theme_override_font_sizes/font_size = 128
 text = "You Won!"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="ScrapScreen" type="CanvasLayer" parent="."]
+layer = 100
+visible = false
+script = ExtResource("16_djc8l")
+
+[node name="EndScreenRect" type="ColorRect" parent="ScrapScreen"]
+offset_right = 1920.0
+offset_bottom = 1080.0
+color = Color(0.11119685, 0.11119684, 0.11119684, 0.7176471)
+
+[node name="NewestLabel" type="Label" parent="ScrapScreen/EndScreenRect"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -1046.0
+offset_top = -360.0
+offset_right = -646.0
+offset_bottom = -216.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("15_ekamt")
+theme_override_font_sizes/font_size = 64
+text = "Newest"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="OldestLabel" type="Label" parent="ScrapScreen/EndScreenRect"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 651.0
+offset_top = 135.0
+offset_right = 1051.0
+offset_bottom = 279.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("15_ekamt")
+theme_override_font_sizes/font_size = 64
+text = "Oldest"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Line2D" type="Line2D" parent="ScrapScreen/EndScreenRect"]
+texture_repeat = 2
+points = PackedVector2Array(0, 520, 1920, 520)
+texture = ExtResource("17_h4dll")
+texture_mode = 1
+
+[node name="GoBackButton" type="TextureButton" parent="ScrapScreen/EndScreenRect"]
+layout_mode = 0
+offset_left = 740.0
+offset_top = 962.00006
+offset_right = 1380.0
+offset_bottom = 1122.0
+scale = Vector2(0.6, 0.6)
+texture_normal = ExtResource("18_p0caf")
+texture_pressed = ExtResource("19_61i1y")
+
+[node name="ScrapCardDisplays" type="Node" parent="ScrapScreen"]
 
 [connection signal="pressed" from="HUD/BottomBar/EndTurnButton" to="." method="end_turn"]

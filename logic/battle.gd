@@ -9,6 +9,7 @@ class_name Battle
 @onready var scrap_button = $HUD/BottomBar/ScrapButton
 
 @onready var end_screen = $EndScreen
+@onready var scrap_screen = $ScrapScreen
 
 signal card_played(card : Card, slot : int)
 
@@ -39,6 +40,8 @@ func _enter_tree() -> void:
 
 # This runs after _ready of child nodes
 func _ready() -> void:
+	
+	scrap_button.pressed.connect(_on_scrap_pressed)
 	
 	player_bot.game_over.connect(_on_game_over)
 	enemy_bot.game_over.connect(_on_game_over)
@@ -147,3 +150,8 @@ func _on_game_over(result_message: String, result_color: Color) -> void:
 	
 func _on_update_scrap_count(scrap_count: int) -> void:
 	scrap_button.text = "Scrap\n" + "(" + str(scrap_count) + ")"
+	
+func _on_scrap_pressed() -> void:
+	scrap_screen.populate_scrap()
+	scrap_screen.visible = true
+	
